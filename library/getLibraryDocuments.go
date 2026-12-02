@@ -30,7 +30,7 @@ func GetLibraryDocuments(ctx context.Context, client *client.Client, libraryId s
 }
 
 type GetLibraryDocumentsOutput struct {
-	Total 	int		`json:"total,omitempty"`	
+	Total 	int		`json:"total_count,omitempty"`	
 	Cursor 	string 	`json:"cursor"`
 	Data   struct {
 		Results []struct {
