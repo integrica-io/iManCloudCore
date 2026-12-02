@@ -56,6 +56,7 @@ type GetLibraryDocumentsOutput struct {
 			ID                  string `json:"id"`
 			IsInUse             bool   `json:"is_in_use"`
 			InUseBy             string `json:"in_use_by,omitempty"`
+			InUseByDescription	string `json:"in_use_by_description,omitempty"`
 			IsDeclared          bool   `json:"is_declared"`
 			IsCheckedOut        bool   `json:"is_checked_out"`
 			IsHipaa             bool   `json:"is_hipaa"`
