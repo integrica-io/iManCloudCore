@@ -11,7 +11,7 @@ import (
 
 func GetCheckoutDetails(ctx context.Context, client *client.Client, libraryId string, docId string) (GetCheckoutDetailsOutput, error) {
 	var data GetCheckoutDetailsOutput
-	endpoint := client.BaseUrl.JoinPath("work", "api", "v2", "customers", client.TokenCfg.CustomerId, "libraries", libraryId, "documents", fmt.Sprintf("%s!%s", libraryId, docId), "checkout")
+	endpoint := client.BaseUrl.JoinPath("work", "api", "v2", "customers", client.TokenCfg.CustomerId, "libraries", libraryId, "documents", docId, "checkout")
 
 	req := internal.HttpRequestBuilder{}
 	req.Context(ctx).Url(*endpoint).Method(internal.Get).ToJson(&data)
