@@ -12,7 +12,7 @@ import (
 
 func GetFolderProfile(ctx context.Context, client *client.Client, libraryId string, folderId string, options *GetFolderProfileOptions) (GetFolderProfileOutput, error) {
 	var data GetFolderProfileOutput
-	endpoint := client.BaseUrl.JoinPath("work", "api", "v2", "customers", client.TokenCfg.CustomerId, "libraries", libraryId, "folders", fmt.Sprintf("%s!%s", libraryId, folderId))
+	endpoint := client.BaseUrl.JoinPath("work", "api", "v2", "customers", client.TokenCfg.CustomerId, "libraries", libraryId, "folders", folderId)
 
 	if options != nil {
 		values, err := query.Values(options)

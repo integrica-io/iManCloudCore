@@ -12,7 +12,7 @@ import (
 
 func GetDocumentProfile(ctx context.Context, client *client.Client, libraryId string, docId string, options *GetDocumentProfileOptions) (GetDocumentProfileOutput, error) {
 	var data GetDocumentProfileOutput
-	endpoint := client.BaseUrl.JoinPath("work", "api", "v2", "customers", client.TokenCfg.CustomerId, "libraries", libraryId, "documents", fmt.Sprintf("%s!%s", libraryId, docId))
+	endpoint := client.BaseUrl.JoinPath("work", "api", "v2", "customers", client.TokenCfg.CustomerId, "libraries", libraryId, "documents", docId)
 
 	if options != nil {
 		values, err := query.Values(options)

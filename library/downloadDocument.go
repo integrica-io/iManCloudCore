@@ -10,7 +10,7 @@ import (
 )
 
 func DownloadDocument(ctx context.Context, client *client.Client, libraryId string, docId string, options DownloadDocumentOptions, exportFilename string) (error) {
-	endpoint := client.BaseUrl.JoinPath("work", "api", "v2", "customers", client.TokenCfg.CustomerId, "libraries", libraryId, "documents", fmt.Sprintf("%s!%s", libraryId, docId), "download")
+	endpoint := client.BaseUrl.JoinPath("work", "api", "v2", "customers", client.TokenCfg.CustomerId, "libraries", libraryId, "documents", docId, "download")
 
 	values, err := query.Values(options)
 	if err != nil {
