@@ -156,7 +156,7 @@ type FieldWarning struct {
 
 func UpdateDocumentProfile(ctx context.Context, client *client.Client, libraryId string, docId string, options UpdateDocumentProfileOptions)(UpdateDocumentProfileOutput, error){
 	var data UpdateDocumentProfileOutput
-	endpoint := client.BaseUrl.JoinPath("work", "api", "v2", "customers", client.TokenCfg.CustomerId, "libraries", libraryId, "documents", fmt.Sprintf("%s!%s", libraryId, docId))
+	endpoint := client.BaseUrl.JoinPath("work", "api", "v2", "customers", client.TokenCfg.CustomerId, "libraries", libraryId, "documents", docId)
 
 	bytes, err := json.Marshal(options)
 	if err != nil {
