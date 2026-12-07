@@ -9,6 +9,7 @@ import (
 )
 
 func GetFolderPath(ctx context.Context, client *client.Client, libraryId string, folderId string) (GetFolderPathOutput, error) {
+	
 	var data GetFolderPathOutput
 	endpoint := client.BaseUrl.JoinPath("work", "api", "v2", "customers", client.TokenCfg.CustomerId, "libraries", libraryId, "folders", folderId, "path")
 
