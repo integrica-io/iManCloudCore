@@ -3,15 +3,14 @@ package library
 import (
 	"context"
 	"time"
-	"fmt"
-
+	
 	"github.com/integrica-io/iManCloudCore/client"
 	"github.com/integrica-io/iManCloudCore/internal"
 )
 
-func GetDocumentPath(ctx context.Context, client *client.Client, libraryId string, documentId string) (GetDocumentPathOutput, error) {
+func GetDocumentPath(ctx context.Context, client *client.Client, libraryId string, docId string) (GetDocumentPathOutput, error) {
 	var data GetDocumentPathOutput
-	endpoint := client.BaseUrl.JoinPath("work", "api", "v2", "customers", client.TokenCfg.CustomerId, "libraries", libraryId, "documents", fmt.Sprintf("%s!%s", libraryId, documentId), "path")
+	endpoint := client.BaseUrl.JoinPath("work", "api", "v2", "customers", client.TokenCfg.CustomerId, "libraries", libraryId, "documents", docId, "path")
 
 	req := internal.HttpRequestBuilder{}
 	req.Context(ctx).Url(*endpoint).Method(internal.Get).ToJson(&data)
