@@ -2,8 +2,7 @@ package library
 
 import (
 	"context"
-	"fmt"
-
+	
 	"github.com/google/go-querystring/query"
 	"github.com/integrica-io/iManCloudCore/client"
 	"github.com/integrica-io/iManCloudCore/internal"

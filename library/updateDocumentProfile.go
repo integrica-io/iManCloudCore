@@ -3,7 +3,6 @@ package library
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	"time"
 
 	"github.com/integrica-io/iManCloudCore/client"

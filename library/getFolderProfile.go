@@ -2,7 +2,6 @@ package library
 
 import (
 	"context"
-	"fmt"
 	"time"
 
 	"github.com/google/go-querystring/query"
