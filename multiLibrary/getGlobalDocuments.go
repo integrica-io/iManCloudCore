@@ -2,6 +2,7 @@ package multiLibrary
 
 import (
 	"context"
+	"fmt"
 	"time"
 
 	"github.com/integrica-io/iManCloudCore/client"
@@ -161,6 +162,8 @@ func GetGlobalDocuments(ctx context.Context, client *client.Client, customerId s
 		}
 		endpoint.RawQuery = values.Encode()
 	}
+
+	fmt.Println(endpoint.String())
 
 	req := internal.HttpRequestBuilder{}
 	req.Context(ctx).Url(*endpoint).Method(internal.Get).ToJson(&data)
