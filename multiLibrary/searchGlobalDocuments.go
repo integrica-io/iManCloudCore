@@ -97,7 +97,7 @@ type SearchGlobalDocumentsOutput struct {
 }
 
 // DocumentSearchRequest represents the request body for searching global documents.
-type SearchGlobalDocumentRequest struct {
+type SearchGlobalDocumentsOptions struct {
 	Limit          *int                         `json:"limit,omitempty"`           // 1-9999, default 500
 	TimezoneOffset *int                         `json:"timezone_offset,omitempty"` // -1080 to 1080, default 0
 	ProfileFields  *DocumentSearchProfileFields `json:"profile_fields,omitempty"`
@@ -214,7 +214,7 @@ type DocumentSearchFilters struct {
 	Custom28 *bool `json:"custom28,omitempty"`
 }
 
-func SearchGlobalDocuments(ctx context.Context, client *client.Client, options SearchGlobalDocumentRequest) (SearchGlobalDocumentsOutput, error) {
+func SearchGlobalDocuments(ctx context.Context, client *client.Client, options SearchGlobalDocumentsOptions) (SearchGlobalDocumentsOutput, error) {
 	var data SearchGlobalDocumentsOutput
 	endpoint := client.BaseUrl.JoinPath("work", "api", "v2", "customers", client.TokenCfg.CustomerId, "documents", "search")
 
