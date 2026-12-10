@@ -219,13 +219,10 @@ func SearchGlobalDocuments(ctx context.Context, client *client.Client, options S
 	var data SearchGlobalDocumentsOutput
 	endpoint := client.BaseUrl.JoinPath("work", "api", "v2", "customers", client.TokenCfg.CustomerId, "documents", "search")
 
-	bytes, err := json.Marshal(data)
+	bytes, err := json.Marshal(options)
 	if err != nil {
 		return data, err
 	}
-
-	fmt.Println(endpoint.String())
-	fmt.Println(string(bytes))
 	
 	req := internal.HttpRequestBuilder{}
 	req.Context(ctx).Url(*endpoint).Method(internal.Post).ToJson(&data).Body(bytes)
