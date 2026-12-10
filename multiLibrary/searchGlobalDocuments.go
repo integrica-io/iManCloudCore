@@ -3,6 +3,7 @@ package multiLibrary
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"time"
 
 	"github.com/integrica-io/iManCloudCore/client"
@@ -214,7 +215,7 @@ type DocumentSearchFilters struct {
 	Custom28 *bool `json:"custom28,omitempty"`
 }
 
-func SearchGlobalDocuments(ctx context.Context, client *client.Client, customerId string, options SearchGlobalDocumentRequest) (SearchGlobalDocumentsOutput, error) {
+func SearchGlobalDocuments(ctx context.Context, client *client.Client, options SearchGlobalDocumentRequest) (SearchGlobalDocumentsOutput, error) {
 	var data SearchGlobalDocumentsOutput
 	endpoint := client.BaseUrl.JoinPath("work", "api", "v2", "customers", client.TokenCfg.CustomerId, "documents", "search")
 
@@ -223,6 +224,9 @@ func SearchGlobalDocuments(ctx context.Context, client *client.Client, customerI
 		return data, err
 	}
 
+	fmt.Println(endpoint.String())
+	fmt.Println(string(bytes))
+	
 	req := internal.HttpRequestBuilder{}
 	req.Context(ctx).Url(*endpoint).Method(internal.Post).ToJson(&data).Body(bytes)
 
